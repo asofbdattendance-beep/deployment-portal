@@ -17,20 +17,23 @@ import { SEWA_MODE_VISIT, SEWA_MODE_PREVISIT, canUsePrevisitMode, scheduleWindow
 import { todayStrIST } from './lib/scannerUtils'
 
 // ── Maintenance mode — flip to false to restore portal ──
-const MAINTENANCE_MODE = false
-const MAINTENANCE_MESSAGE = 'Under Maintenance - Will be up and running by 10:45'
+const MAINTENANCE_MODE = true
+const MAINTENANCE_TITLE = 'Maintenance Window'
+const MAINTENANCE_MESSAGE = 'Site Under Maintenance - Will resume on 7 December, 00:00 am (6 December, 12:00 midnight)'
+const MAINTENANCE_MESSAGE_HI = 'साइट का रखरखाव चल रहा है - 7 दिसंबर, रात 00:00 बजे (6 दिसंबर, रात 12:00 बजे) से पुनः शुरू होगी'
 
 function MaintenanceScreen() {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f6f7fb', padding: '1.5rem' }}>
-      <div style={{ background: '#fff', borderRadius: 16, padding: '2.5rem 2rem', boxShadow: '0 8px 30px rgba(15,23,42,0.08)', border: '1px solid #e2e8f0', maxWidth: 560, width: '100%', textAlign: 'center' }}>
+    <div role="dialog" aria-modal="true" aria-labelledby="maintenance-title" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(15,23,42,0.55)', padding: '1.5rem' }}>
+      <div style={{ background: '#fff', borderRadius: 16, padding: '2.5rem 2rem', boxShadow: '0 20px 50px rgba(15,23,42,0.25)', border: '1px solid #e2e8f0', maxWidth: 560, width: '100%', boxSizing: 'border-box', textAlign: 'center' }}>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
           <div style={{ width: 56, height: 56, borderRadius: 999, background: '#fffbeb', border: '1px solid #fde68a', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#b45309' }}>
             <Wrench size={26} />
           </div>
         </div>
-        <h1 style={{ fontSize: '1.35rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#0f172a', marginBottom: '0.5rem' }}>{MAINTENANCE_MESSAGE}</h1>
-        <p style={{ color: '#64748b', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>The portal is temporarily under maintenance. Please check back after 10:45. Your data is safe and no progress will be lost.</p>
+        <h1 id="maintenance-title" style={{ fontSize: '1.35rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#0f172a', marginBottom: '1rem' }}>{MAINTENANCE_TITLE}</h1>
+        <p style={{ color: '#334155', fontSize: '1rem', fontWeight: 600, lineHeight: 1.5, margin: '0 0 0.75rem' }}>{MAINTENANCE_MESSAGE}</p>
+        <p lang="hi" style={{ color: '#334155', fontSize: '1rem', fontWeight: 600, lineHeight: 1.6, margin: 0 }}>{MAINTENANCE_MESSAGE_HI}</p>
       </div>
     </div>
   )
