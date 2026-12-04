@@ -20,7 +20,7 @@ import { todayStrIST } from './lib/scannerUtils'
 const MAINTENANCE_MODE = true
 const MAINTENANCE_TITLE = 'Maintenance Window'
 const MAINTENANCE_MESSAGE = 'Site Under Maintenance - Will resume on 7 December, 00:00 am (6 December, 12:00 midnight)'
-const MAINTENANCE_MESSAGE_HI = 'साइट का रखरखाव चल रहा है - 7 दिसंबर, रात 00:00 बजे (6 दिसंबर, रात 12:00 बजे) से पुनः शुरू होगी'
+const MAINTENANCE_MESSAGE_HI = 'साइट का मेंटेनेंस चल रहा है - 7 दिसंबर, रात 00:00 बजे (6 दिसंबर, रात 12:00 बजे) से पुनः शुरू होगी'
 
 function MaintenanceScreen() {
   return (
